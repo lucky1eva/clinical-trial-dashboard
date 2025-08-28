@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Trials Research Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-microscope"></i>
+                    <h1>Clinical Trials Dashboard</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalStudies">0</span>
+                        <span class="stat-label">Studies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalParticipants">0</span>
+                        <span class="stat-label">Participants</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="nav-section">
+                    <h3>Categories</h3>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <button class="nav-button active" data-category="overview">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Overview</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-button" data-category="study_characteristics">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Study Design</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-button" data-category="population">
+                                <i class="fas fa-users"></i>
+                                <span>Population</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-button" data-category="intervention">
+                                <i class="fas fa-pills"></i>
+                                <span>Interventions</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-button" data-category="outcomes">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Outcomes</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="search-section">
+                    <h3>Search & Filter</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search studies...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="yearFilter" class="filter-select">
+                            <option value="">All Years</option>
+                        </select>
+                        <select id="designFilter" class="filter-select">
+                            <option value="">All Designs</option>
+                        </select>
+                        <select id="conditionFilter" class="filter-select">
+                            <option value="">All Conditions</option>
+                        </select>
+                    </div>
+                    <button id="clearFilters" class="clear-button">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="content">
+                <!-- Loading State -->
+                <div id="loading" class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <p>Loading clinical trials data...</p>
+                </div>
+
+                <!-- Overview Section -->
+                <section id="overview-section" class="content-section active">
+                    <h2>Research Overview</h2>
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Study Summary</h3>
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="summary-row">
+                                    <span>Total Studies:</span>
+                                    <strong id="overviewStudies">0</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Total Participants:</span>
+                                    <strong id="overviewParticipants">0</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Publication Years:</span>
+                                    <strong id="overviewYears">-</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Average Sample Size:</span>
+                                    <strong id="overviewAvgSize">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Research Areas</h3>
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div id="conditionsChart" class="chart-container">
+                                <!-- Conditions will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Study Designs</h3>
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div id="designsChart" class="chart-container">
+                                <!-- Designs will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>Geographic Distribution</h3>
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div id="locationsChart" class="chart-container">
+                                <!-- Locations will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dynamic Content Sections -->
+                <section id="dynamic-section" class="content-section">
+                    <div id="categoryHeader" class="category-header">
+                        <h2 id="categoryTitle">Study Characteristics</h2>
+                        <p id="categoryDescription">Detailed information about study designs and methodologies</p>
+                    </div>
+                    <div id="studyCards" class="study-cards-container">
+                        <!-- Study cards will be populated here -->
+                    </div>
+                </section>
+
+                <!-- No Results -->
+                <div id="noResults" class="no-results">
+                    <i class="fas fa-search"></i>
+                    <h3>No studies found</h3>
+                    <p>Try adjusting your search criteria or filters</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Study Detail Modal -->
+        <div id="studyModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Study Details</h2>
+                    <button class="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalContent">
+                        <!-- Detailed study information will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
